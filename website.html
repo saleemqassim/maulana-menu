@@ -627,14 +627,19 @@ button { cursor: pointer; }
 .mcs-tab.active .mcs-tab-icon { opacity: 1; }
 .mcs-tab.active::after { transform: scaleX(1); }
 
-/* Centered category container */
+/* Card grid container */
 .menu-cat {
-  max-width: 1060px; margin: 0 auto;
-  padding: 0 2rem 2rem;
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 2rem 3rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(252px, 1fr));
+  gap: 1.4rem;
+  align-items: start;
 }
 
-/* Section header — centered, elegant */
+/* Section header — full-width across grid */
 .menu-sec-head {
+  grid-column: 1 / -1;
   text-align: center;
   padding: 4rem 1rem 1.5rem;
   background: transparent; border: none;
@@ -663,37 +668,42 @@ button { cursor: pointer; }
   margin-top: .3rem; display: block;
 }
 
-/* Menu item — elegant Injera style */
+/* Menu item — card grid style */
 .menu-item {
-  display: flex; align-items: flex-start; gap: 28px;
-  padding: 22px 0;
-  border-bottom: 1px solid rgba(201,168,76,.1);
-  background: transparent;
-  transition: background .18s;
+  display: flex; flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid rgba(201,168,76,.12);
+  border-radius: 10px; overflow: hidden;
+  transition: transform .25s cubic-bezier(.4,0,.2,1), border-color .25s, box-shadow .25s;
   position: relative;
 }
 .menu-item::before { display: none; }
-.menu-item:hover { background: rgba(201,168,76,.03); border-radius: 4px; }
+.menu-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,168,76,.3);
+  box-shadow: 0 10px 36px rgba(0,0,0,.5);
+}
 .menu-item:last-child { border-bottom: none; }
 
 .menu-item-info {
   flex: 1; min-width: 0;
-  display: flex; flex-direction: column; justify-content: center;
+  display: flex; flex-direction: column;
+  padding: 1rem 1.2rem 1.3rem;
 }
 .menu-item-name {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
   font-weight: 600; font-style: italic;
   line-height: 1.2; color: #f4eacc;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 .menu-item-desc {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1rem; font-style: italic; font-weight: 400;
-  line-height: 1.65; color: rgba(244,234,204,.5);
+  font-size: .95rem; font-style: italic; font-weight: 400;
+  line-height: 1.6; color: rgba(244,234,204,.5);
   display: block; overflow: visible;
 }
-.menu-item-footer { display: flex; align-items: center; gap: .8rem; margin-top: 10px; }
+.menu-item-footer { display: flex; align-items: center; gap: .8rem; margin-top: auto; padding-top: .9rem; }
 .menu-item-price {
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.1rem; font-weight: 600;
@@ -713,27 +723,27 @@ button { cursor: pointer; }
 .badge-vegan   { background: rgba(100,200,100,.08); color: #7dc96a; border: 1px solid rgba(100,200,100,.18); }
 
 .menu-item-img {
-  width: 140px; height: 140px;
-  object-fit: contain; flex-shrink: 0; align-self: center;
-  background: transparent; border-radius: 0;
-  filter: drop-shadow(0 4px 16px rgba(0,0,0,.45));
+  width: 100%; height: 185px;
+  object-fit: contain; order: -1; flex-shrink: 0;
+  background: rgba(5,15,8,.55);
+  padding: 1.4rem 1.6rem;
+  filter: drop-shadow(0 4px 20px rgba(0,0,0,.55));
 }
 
-@media (max-width: 600px) {
-  .menu-cat { padding: 0 1rem 1.5rem; }
-  .menu-item { gap: 14px; padding: 14px 0; }
-  .menu-item-img { width: 100px; height: 100px; }
-  .menu-item-name { font-size: clamp(1.1rem, 4.5vw, 1.4rem); }
-  .menu-item-desc { font-size: .92rem; }
-  .menu-item-price { font-size: 1rem; }
+@media (max-width: 700px) {
+  .menu-cat { padding: 0 1rem 2rem; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 1rem; }
+  .menu-item-img { height: 145px; padding: 1rem 1.2rem; }
+  .menu-item-info { padding: .85rem 1rem 1rem; }
+  .menu-item-name { font-size: clamp(1.05rem, 3.5vw, 1.25rem); }
+  .menu-item-desc { font-size: .88rem; }
+  .menu-item-price { font-size: .95rem; }
   .mcs-inner { padding: 0 .8rem; height: 50px; }
   .mcs-tab { padding: 0 .7rem; font-size: .6rem; letter-spacing: .08em; }
   .menu-sec-head { padding: 2.8rem .5rem 1rem; }
 }
-@media (max-width: 480px) {
-  .menu-item { gap: 10px; padding: 12px 0; }
-  .menu-item-img { width: 80px; height: 80px; }
-  .menu-item-name { font-size: clamp(1rem, 4.2vw, 1.3rem); }
+@media (max-width: 420px) {
+  .menu-cat { grid-template-columns: 1fr; gap: .85rem; }
+  .menu-item-img { height: 170px; }
   .menu-sec-head { padding: 2.2rem .5rem .8rem; }
   .drink-section-img { width: 54px; height: 54px; }
   .drink-section-title { font-size: 1.25rem; }
@@ -744,7 +754,7 @@ button { cursor: pointer; }
 
 
 /* Getränke Unterkategorien */
-.drink-section { margin-bottom: 2.8rem; }
+.drink-section { margin-bottom: 2.8rem; grid-column: 1 / -1; }
 .drink-section-head {
   display: flex; align-items: center; gap: 1.2rem;
   padding-bottom: .9rem;
