@@ -1222,6 +1222,123 @@ footer {
 [dir="rtl"] .info-cell { text-align: right; }
 [dir="rtl"] .footer-inner { direction: rtl; }
 [dir="rtl"] .lang-dropdown { right: auto; left: 0; }
+
+/* ══════════════════════════════════════════════════════
+   DISH TICKER — looping marquee strip
+══════════════════════════════════════════════════════ */
+.dish-ticker {
+  overflow: hidden;
+  background: rgba(201,168,76,.06);
+  border-top: 1px solid rgba(201,168,76,.1);
+  border-bottom: 1px solid rgba(201,168,76,.1);
+  padding: .9rem 0;
+  user-select: none;
+}
+.dish-ticker-track {
+  display: inline-flex; align-items: center; gap: 2.2rem;
+  animation: tickerScroll 32s linear infinite;
+  white-space: nowrap;
+}
+.dish-ticker:hover .dish-ticker-track { animation-play-state: paused; }
+.dish-ticker-track span {
+  font-family: 'Lato', sans-serif;
+  font-size: .72rem; font-weight: 700; letter-spacing: .28em;
+  text-transform: uppercase; color: rgba(201,168,76,.65);
+  white-space: nowrap;
+}
+.ticker-dot { color: rgba(201,168,76,.3) !important; letter-spacing: 0 !important; }
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ══════════════════════════════════════════════════════
+   NAV — WhatsApp CTA button
+══════════════════════════════════════════════════════ */
+.nav-wa-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  font-family: 'Lato', sans-serif;
+  font-size: .64rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: #1a2e1f; background: var(--gold);
+  padding: .5rem 1rem; border-radius: 2px;
+  white-space: nowrap; flex-shrink: 0;
+  transition: background .25s, transform .2s, box-shadow .25s;
+}
+.nav-wa-btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(201,168,76,.4);
+}
+.nav-wa-btn svg { flex-shrink: 0; }
+@media (max-width: 860px) { .nav-wa-btn { display: none; } }
+
+/* ══════════════════════════════════════════════════════
+   REVIEWS SECTION — Bewertungen
+══════════════════════════════════════════════════════ */
+.reviews-sec {
+  padding: 6rem max(1.5rem, env(safe-area-inset-left, 0px));
+  background: var(--bg-mid);
+  position: relative; overflow: hidden;
+}
+.reviews-sec::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(201,168,76,.05), transparent);
+  pointer-events: none;
+}
+.reviews-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+.reviews-head { text-align: center; margin-bottom: 1rem; }
+.reviews-rating-row {
+  display: flex; align-items: center; justify-content: center; gap: .9rem;
+  margin-bottom: 3rem; flex-wrap: wrap;
+}
+.reviews-stars { display: flex; gap: 3px; }
+.reviews-stars svg { color: var(--gold); }
+.reviews-score {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem; font-weight: 400; color: var(--gold); line-height: 1;
+}
+.reviews-count {
+  font-size: .78rem; color: var(--text-muted); letter-spacing: .05em;
+}
+.reviews-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem;
+}
+.review-card {
+  background: var(--bg-card);
+  border: 1px solid rgba(201,168,76,.12);
+  border-radius: 2px; padding: 1.6rem 1.75rem;
+  display: flex; flex-direction: column; gap: .85rem;
+  transition: border-color .25s, transform .25s;
+}
+.review-card:hover { border-color: rgba(201,168,76,.28); transform: translateY(-2px); }
+.review-card-stars { display: flex; gap: 2px; }
+.review-card-stars svg { color: var(--gold); width: 14px; height: 14px; }
+.review-card-text {
+  font-size: .92rem; font-weight: 300; line-height: 1.75;
+  color: var(--text-muted); font-style: italic;
+}
+.review-card-author { display: flex; align-items: center; gap: .7rem; margin-top: auto; }
+.review-card-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(201,168,76,.14);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 600;
+  color: var(--gold); flex-shrink: 0;
+}
+.review-card-name { font-size: .82rem; font-weight: 600; letter-spacing: .05em; color: rgba(244,234,204,.82); }
+.review-card-meta { font-size: .72rem; color: var(--text-light); margin-top: .1rem; }
+.reviews-cta { text-align: center; margin-top: 3rem; }
+.reviews-cta a {
+  font-family: 'Lato', sans-serif;
+  font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--gold); border-bottom: 1px solid rgba(201,168,76,.4);
+  padding-bottom: 2px; transition: color .25s, border-color .25s;
+}
+.reviews-cta a:hover { color: var(--gold-light); border-color: var(--gold-light); }
+.reviews-google-badge {
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  margin-top: .9rem; font-size: .72rem; color: var(--text-light); letter-spacing: .08em;
+}
 </style>
 </head>
 <body>
@@ -1234,6 +1351,7 @@ footer {
     </button>
     <a href="#speisekarte" data-i18n="nav_menu">Speisekarte</a>
     <a href="#catering" data-i18n="nav_catering">Catering</a>
+    <a href="#bewertungen" data-i18n="nav_reviews">Bewertungen</a>
     <a href="#about" data-i18n="nav_about">Über uns</a>
     <a href="#info" data-i18n="nav_contact">Kontakt</a>
   </div>
@@ -1247,6 +1365,10 @@ footer {
   </a>
 
   <div class="nav-right">
+    <a href="https://wa.me/491784858800?text=Hallo%2C%20ich%20m%C3%B6chte%20einen%20Tisch%20reservieren" target="_blank" rel="noopener" class="nav-wa-btn" aria-label="WhatsApp">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.535 5.858L.057 23.59a.75.75 0 0 0 .914.914l5.682-1.464A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.806 9.806 0 0 1-5.032-1.385l-.36-.214-3.733.962.985-3.618-.234-.373A9.818 9.818 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+      <span>Reservieren</span>
+    </a>
     <div class="lang-sel" id="langSel">
       <button class="lang-sel-trigger" id="langTrigger" aria-label="Sprache wählen / Language">
         <span id="langFlag">🇩🇪</span>
@@ -1288,6 +1410,10 @@ footer {
       <a href="#catering">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
         <span data-i18n="nav_catering">Catering</span>
+      </a>
+      <a href="#bewertungen">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <span data-i18n="nav_reviews">Bewertungen</span>
       </a>
       <a href="#about">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
@@ -1341,6 +1467,36 @@ footer {
     <span class="hero-location">MAULANA · Frankfurt am Main</span>
   </div>
 </section>
+
+<!-- ════════════ DISH TICKER ════════════ -->
+<div class="dish-ticker" aria-hidden="true">
+  <div class="dish-ticker-track">
+    <span>Kabuli Palau</span> <span class="ticker-dot">·</span>
+    <span>Mantu</span> <span class="ticker-dot">·</span>
+    <span>Mix Grill</span> <span class="ticker-dot">·</span>
+    <span>Ashak</span> <span class="ticker-dot">·</span>
+    <span>Bolani</span> <span class="ticker-dot">·</span>
+    <span>Lamb Tikka Kabab</span> <span class="ticker-dot">·</span>
+    <span>Biryani</span> <span class="ticker-dot">·</span>
+    <span>Qorma</span> <span class="ticker-dot">·</span>
+    <span>Pacha</span> <span class="ticker-dot">·</span>
+    <span>Mango Lassi</span> <span class="ticker-dot">·</span>
+    <span>Firni</span> <span class="ticker-dot">·</span>
+    <span>Afghan Burger</span> <span class="ticker-dot">·</span>
+    <span>Kabuli Palau</span> <span class="ticker-dot">·</span>
+    <span>Mantu</span> <span class="ticker-dot">·</span>
+    <span>Mix Grill</span> <span class="ticker-dot">·</span>
+    <span>Ashak</span> <span class="ticker-dot">·</span>
+    <span>Bolani</span> <span class="ticker-dot">·</span>
+    <span>Lamb Tikka Kabab</span> <span class="ticker-dot">·</span>
+    <span>Biryani</span> <span class="ticker-dot">·</span>
+    <span>Qorma</span> <span class="ticker-dot">·</span>
+    <span>Pacha</span> <span class="ticker-dot">·</span>
+    <span>Mango Lassi</span> <span class="ticker-dot">·</span>
+    <span>Firni</span> <span class="ticker-dot">·</span>
+    <span>Afghan Burger</span> <span class="ticker-dot">·</span>
+  </div>
+</div>
 
 <!-- ════════════ GRUPPENGERICHTE ════════════ -->
 <section class="featured-sec reveal" id="featured">
@@ -2036,6 +2192,139 @@ footer {
   </div>
 </section>
 
+<!-- ════════════ BEWERTUNGEN ════════════ -->
+<section class="reviews-sec reveal" id="bewertungen">
+  <div class="reviews-inner">
+    <div class="reviews-head">
+      <div class="gem-rule"><div class="gem-rule-diamond"></div></div>
+      <span class="eyebrow" data-i18n="reviews_eyebrow">Stimmen unserer Gäste</span>
+      <h2 class="section-title" data-i18n-html="reviews_title">Was unsere <em>Gäste sagen</em></h2>
+    </div>
+    <div class="reviews-rating-row">
+      <div class="reviews-stars">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="clip-path:inset(0 30% 0 0)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <span class="reviews-score">4.7</span>
+      <span class="reviews-count">auf Google · 180+ Bewertungen</span>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-card-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card-text">„Der Kabuli Palau ist einfach unglaublich — so authentisch wie in Kabul. Das Fleisch schmilzt auf der Zunge, die Gewürze sind perfekt ausgewogen. Ich komme mindestens einmal pro Woche."</p>
+        <div class="review-card-author">
+          <div class="review-card-avatar">A</div>
+          <div>
+            <div class="review-card-name">Ahmad K.</div>
+            <div class="review-card-meta">vor 2 Wochen · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card-text">„Bestes afghansches Restaurant in Frankfurt! Der Mix Grill war außergewöhnlich — frisch vom Grill, perfekt gewürzt. Der Service war herzlich und aufmerksam. Sehr empfehlenswert!"</p>
+        <div class="review-card-author">
+          <div class="review-card-avatar">S</div>
+          <div>
+            <div class="review-card-name">Sarah M.</div>
+            <div class="review-card-meta">vor 1 Monat · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card-text">„Das Mantu hier ist das Beste, das ich je gegessen habe — außerhalb Afghansitans. Die Hackfleischfüllung mit Tomatensoße und Joghurt ist einfach perfekt. Herzliche Atmosphäre, familiäres Gefühl."</p>
+        <div class="review-card-author">
+          <div class="review-card-avatar">M</div>
+          <div>
+            <div class="review-card-name">Mohammed R.</div>
+            <div class="review-card-meta">vor 3 Wochen · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card-text">„Wir haben hier unsere Firmenfeier organisiert — alles lief perfekt. Das Buffet war reichhaltig, das Essen heiß und frisch. Alle Kollegen waren begeistert. Nächstes Jahr wieder!"</p>
+        <div class="review-card-author">
+          <div class="review-card-avatar">T</div>
+          <div>
+            <div class="review-card-name">Thomas B.</div>
+            <div class="review-card-meta">vor 5 Wochen · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card-text">„Endlich echtes Halal in Frankfurt! Der Palau Kishmish mit Rosinen und Karotten ist traumhaft aromatisch. Das Restaurant ist sauber, das Personal freundlich. Für Fans der afghnischen Küche ein Muss."</p>
+        <div class="review-card-author">
+          <div class="review-card-avatar">F</div>
+          <div>
+            <div class="review-card-name">Fatima Al-H.</div>
+            <div class="review-card-meta">vor 2 Monaten · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-card-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="review-card-text">„Ich war mit meiner Familie hier — wirklich ein unvergessliches Erlebnis. Die Ashak-Teigtaschen waren ein Highlight. Tolle Portionsgrößen, faire Preise und eine Atmosphäre, die einen sofort wohlfühlen lässt."</p>
+        <div class="review-card-author">
+          <div class="review-card-avatar">K</div>
+          <div>
+            <div class="review-card-name">Karin W.</div>
+            <div class="review-card-meta">vor 1 Monat · Google</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-cta">
+      <a href="https://www.google.com/search?q=Maulana+Restaurant+Frankfurt+Bewertungen" target="_blank" rel="noopener" data-i18n="reviews_all">Alle Bewertungen auf Google ansehen →</a>
+      <div class="reviews-google-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        Verifizierte Google Bewertungen
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ════════════ INFO STRIP ════════════ -->
 <div class="info-strip reveal" id="info" role="complementary">
 
@@ -2277,7 +2566,10 @@ revealEls.forEach(function(el) { revObs.observe(el); });
 const ML = {
   de: {
     nav_home:'Startseite', nav_menu:'Speisekarte', nav_catering:'Catering',
-    nav_about:'Über uns', nav_contact:'Kontakt',
+    nav_reviews:'Bewertungen', nav_about:'Über uns', nav_contact:'Kontakt',
+    reviews_eyebrow:'Stimmen unserer Gäste',
+    reviews_title:'Was unsere <em>Gäste sagen</em>',
+    reviews_all:'Alle Bewertungen auf Google ansehen →',
     hero_sup:'Frankfurt am Main · 100 % Halal',
     hero_tagline:'Authentische Afghanische Küche',
     hero_cta_primary:'Unsere Speisekarte', hero_cta_outline:'Uns finden',
@@ -2367,7 +2659,10 @@ const ML = {
   },
   en: {
     nav_home:'Home', nav_menu:'Menu', nav_catering:'Catering',
-    nav_about:'About', nav_contact:'Contact',
+    nav_reviews:'Reviews', nav_about:'About', nav_contact:'Contact',
+    reviews_eyebrow:'What Our Guests Say',
+    reviews_title:'Our <em>Guest Reviews</em>',
+    reviews_all:'View All Reviews on Google →',
     hero_sup:'Frankfurt am Main · 100 % Halal',
     hero_tagline:'Authentic Afghan Cuisine',
     hero_cta_primary:'Our Menu', hero_cta_outline:'Find Us',
@@ -2457,7 +2752,10 @@ const ML = {
   },
   fa: {
     nav_home:'خانه', nav_menu:'منو', nav_catering:'کیترینگ',
-    nav_about:'درباره ما', nav_contact:'تماس',
+    nav_reviews:'نظرات', nav_about:'درباره ما', nav_contact:'تماس',
+    reviews_eyebrow:'نظرات مهمانان ما',
+    reviews_title:'آنچه <em>مهمانان می‌گویند</em>',
+    reviews_all:'مشاهده همه نظرات در گوگل ←',
     hero_sup:'فرانکفورت · ۱۰۰٪ حلال',
     hero_tagline:'آشپزی اصیل افغانی',
     hero_cta_primary:'منوی ما', hero_cta_outline:'ما را پیدا کنید',
@@ -2547,7 +2845,10 @@ const ML = {
   },
   ru: {
     nav_home:'Главная', nav_menu:'Меню', nav_catering:'Кейтеринг',
-    nav_about:'О нас', nav_contact:'Контакт',
+    nav_reviews:'Отзывы', nav_about:'О нас', nav_contact:'Контакт',
+    reviews_eyebrow:'Отзывы наших гостей',
+    reviews_title:'Что говорят <em>наши гости</em>',
+    reviews_all:'Все отзывы на Google →',
     hero_sup:'Франкфурт-на-Майне · 100% Халяль',
     hero_tagline:'Аутентичная афганская кухня',
     hero_cta_primary:'Наше меню', hero_cta_outline:'Как нас найти',
@@ -2637,7 +2938,10 @@ const ML = {
   },
   fr: {
     nav_home:'Accueil', nav_menu:'Carte', nav_catering:'Traiteur',
-    nav_about:'À propos', nav_contact:'Contact',
+    nav_reviews:'Avis', nav_about:'À propos', nav_contact:'Contact',
+    reviews_eyebrow:'Ce que disent nos clients',
+    reviews_title:'Les <em>avis de nos clients</em>',
+    reviews_all:'Voir tous les avis sur Google →',
     hero_sup:'Francfort · 100 % Halal',
     hero_tagline:'Cuisine afghane authentique',
     hero_cta_primary:'Notre carte', hero_cta_outline:'Nous trouver',
@@ -2727,7 +3031,10 @@ const ML = {
   },
   es: {
     nav_home:'Inicio', nav_menu:'Carta', nav_catering:'Catering',
-    nav_about:'Sobre nosotros', nav_contact:'Contacto',
+    nav_reviews:'Reseñas', nav_about:'Sobre nosotros', nav_contact:'Contacto',
+    reviews_eyebrow:'Lo que dicen nuestros clientes',
+    reviews_title:'Las <em>opiniones de nuestros clientes</em>',
+    reviews_all:'Ver todas las reseñas en Google →',
     hero_sup:'Frankfurt am Main · 100 % Halal',
     hero_tagline:'Cocina afgana auténtica',
     hero_cta_primary:'Nuestra carta', hero_cta_outline:'Encuéntranos',
@@ -2817,7 +3124,10 @@ const ML = {
   },
   ps: {
     nav_home:'کور', nav_menu:'مینو', nav_catering:'کیترینګ',
-    nav_about:'زموږ د هکله', nav_contact:'اړیکه',
+    nav_reviews:'نظرونه', nav_about:'زموږ د هکله', nav_contact:'اړیکه',
+    reviews_eyebrow:'زموږ د مېلمنو نظرونه',
+    reviews_title:'زموږ <em>مېلمانه وايي</em>',
+    reviews_all:'د ګوګل ټول نظرونه وګورئ ←',
     hero_sup:'فرانکفورت · ۱۰۰٪ حلال',
     hero_tagline:'اصلي افغاني خواړه',
     hero_cta_primary:'زموږ مینو', hero_cta_outline:'موږ ومومئ',
@@ -2907,7 +3217,10 @@ const ML = {
   },
   ar: {
     nav_home:'الرئيسية', nav_menu:'القائمة', nav_catering:'التموين',
-    nav_about:'من نحن', nav_contact:'اتصل بنا',
+    nav_reviews:'التقييمات', nav_about:'من نحن', nav_contact:'اتصل بنا',
+    reviews_eyebrow:'آراء ضيوفنا',
+    reviews_title:'ماذا يقول <em>ضيوفنا</em>',
+    reviews_all:'عرض جميع التقييمات على Google ←',
     hero_sup:'فرانكفورت · ١٠٠٪ حلال',
     hero_tagline:'المطبخ الأفغاني الأصيل',
     hero_cta_primary:'قائمتنا', hero_cta_outline:'ابحث عنّا',
