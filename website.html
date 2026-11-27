@@ -25,48 +25,40 @@
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 /* ══════════════════════════════════════════════════════
-   DESIGN TOKENS — Maulana Dark Afghan Style
+   DESIGN TOKENS — Maulana Restaurant
 ══════════════════════════════════════════════════════ */
 :root {
-  --bg:             #060f08;
-  --bg-mid:         #0a1a0c;
-  --bg-light:       #0d2410;
-  --bg-card:        #0d1f10;
-  --primary:        #c9a84c;
-  --primary-dark:   #a08030;
-  --primary-mid:    #d4b458;
-  --primary-light:  #e8cc80;
-  --ivory:          #f4eacc;
-  --cream:          #dfc07a;
-  --parchment:      #c9a84c;
-  --bone:           rgba(240,176,48,.1);
-  --gold:           #f0b030;
-  --gold-dark:      #c08e18;
-  --gold-light:     #f5c448;
-  --gold-pale:      #fad878;
-  --green:          #2a7d4a;
-  --green-mid:      #2D6A42;
-  --green-light:    #4A8C5C;
-  --terra:          #d07040;
-  --terra-light:    #e88248;
-  --terra-dark:     #b05830;
-  --terra-soft:     rgba(216,112,64,.14);
-  --warm-sand:      #fff8f0;
-  --bg-cream:       #f5eddf;
-  --bg-cream-card:  #fff9f1;
-  --text-on-cream:  #1a2e1a;
-  --text:           #f4eacc;
-  --text-mid:       #dfc07a;
-  --text-muted:     rgba(244,234,204,.65);
-  --text-light:     rgba(244,234,204,.5);
-  --nav-h:          90px;
+  /* ── Hintergründe ── */
+  --bg:            #060f08;   /* Seitenhintergrund */
+  --bg-raised:     #0a1a0c;   /* leicht erhöhte Sektionen */
+  --bg-card:       #0d1f10;   /* Karten & Panels */
+  --bg-cream:      #f5eddf;   /* helle Sektion (Catering) */
+  --bg-cream-card: #fff9f1;   /* Karten auf hellem Hintergrund */
+
+  /* ── Gold / Safran — Hauptakzent ── */
+  --gold:          #f0b030;
+  --gold-light:    #f5c448;
+  --gold-dark:     #c08e18;
+
+  /* ── Terra / Koralle — Sekundärakzent ── */
+  --terra:         #d07040;
+  --terra-light:   #e88248;
+  --terra-soft:    rgba(216,112,64,.14);
+
+  /* ── Text (auf Dunkel) ── */
+  --text:          #f4eacc;
+  --text-muted:    rgba(244,234,204,.65);
+  --text-light:    rgba(244,234,204,.35);
+
+  /* ── Layout ── */
+  --nav-h:         90px;
 }
 
 /* ── Base ── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: #060f08; scroll-behavior: smooth; }
+html { background: var(--bg); scroll-behavior: smooth; }
 body {
-  background: #060f08;
+  background: var(--bg);
   color: var(--text);
   font-family: 'Lato', -apple-system, sans-serif;
   font-weight: 300;
@@ -98,7 +90,7 @@ button { cursor: pointer; }
   color: var(--text);
   letter-spacing: -.01em;
 }
-.section-title em { font-style: italic; color: var(--primary); }
+.section-title em { font-style: italic; color: var(--terra-light); }
 .body-text {
   font-size: 1rem;
   font-weight: 300;
@@ -943,7 +935,7 @@ button { cursor: pointer; }
 .about-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 300; font-style: italic;
-  color: var(--cream); line-height: 1.1; margin-bottom: 1.4rem;
+  color: var(--text); line-height: 1.1; margin-bottom: 1.4rem;
 }
 .about-pull {
   font-size: 1rem; font-weight: 400; color: rgba(240,176,48,.9);
@@ -1052,7 +1044,7 @@ button { cursor: pointer; }
 
 @media (max-width: 860px) {
   .info-strip { grid-template-columns: 1fr; }
-  .info-cell { border-left: none; border-top: 1px solid var(--bone); padding: 2.2rem 2rem; }
+  .info-cell { border-left: none; border-top: 1px solid rgba(240,176,48,.12); padding: 2.2rem 2rem; }
   .info-cell:first-child { border-top: none; }
 }
 @media (max-width: 480px) {
@@ -1308,82 +1300,113 @@ footer {
 ══════════════════════════════════════════════════════ */
 .reviews-sec {
   padding: 6rem max(1.5rem, env(safe-area-inset-left, 0px));
-  background: var(--bg-mid);
+  background: var(--bg-raised);
   position: relative; overflow: hidden;
 }
+/* Dekoratives Hintergrund-Zitatzeichen */
 .reviews-sec::before {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(240,176,48,.05), transparent);
+  content: '\201C';
+  position: absolute; right: 4%; top: 2.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(10rem, 18vw, 18rem);
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0;
   pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity 1.4s cubic-bezier(.22,1,.36,1), transform 1.4s cubic-bezier(.22,1,.36,1);
+  z-index: 0;
 }
+.reviews-sec.reviews-animated::before { opacity: .05; transform: translateY(0); }
+
 .reviews-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
 .reviews-head { text-align: center; margin-bottom: 1rem; }
 .reviews-rating-row {
   display: flex; align-items: center; justify-content: center; gap: .9rem;
   margin-bottom: 3rem; flex-wrap: wrap;
 }
-.reviews-stars { display: flex; gap: 3px; }
-.reviews-stars svg { color: var(--gold); }
+.reviews-stars { display: flex; gap: 4px; }
+
+/* Sterne nacheinander einblenden */
+@keyframes starFlipIn {
+  from { opacity: 0; transform: rotateY(90deg) scale(.7); }
+  to   { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+.reviews-stars svg {
+  color: var(--gold); width: 20px; height: 20px;
+  opacity: 0;
+}
+.reviews-sec.reviews-animated .reviews-stars svg {
+  animation: starFlipIn .45s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.reviews-sec.reviews-animated .reviews-stars svg:nth-child(1) { animation-delay: .3s; }
+.reviews-sec.reviews-animated .reviews-stars svg:nth-child(2) { animation-delay: .44s; }
+.reviews-sec.reviews-animated .reviews-stars svg:nth-child(3) { animation-delay: .58s; }
+.reviews-sec.reviews-animated .reviews-stars svg:nth-child(4) { animation-delay: .72s; }
+.reviews-sec.reviews-animated .reviews-stars svg:nth-child(5) { animation-delay: .86s; }
+
+/* Bewertungszahl — Fade-In */
+@keyframes scoreFadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 .reviews-score {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2.2rem; font-weight: 400; color: var(--gold); line-height: 1;
+  font-size: 2.8rem; font-weight: 300; color: var(--gold); line-height: 1;
+  opacity: 0;
+}
+.reviews-sec.reviews-animated .reviews-score {
+  animation: scoreFadeUp .7s .2s cubic-bezier(.22,1,.36,1) forwards;
 }
 .reviews-count {
-  font-size: .78rem; color: var(--text-muted); letter-spacing: .05em;
+  font-size: .78rem; color: var(--text-light); letter-spacing: .05em;
 }
 .reviews-grid {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem;
 }
-/* Review card — animation */
+
+/* Karten — gestaffeltes Einblenden */
 @keyframes cardReveal {
-  from { opacity: 0; transform: translateY(32px) scale(.975); }
+  from { opacity: 0; transform: translateY(28px) scale(.97); }
   to   { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes starShine {
-  0%,100% { filter: brightness(1); }
-  50%      { filter: brightness(1.5) drop-shadow(0 0 4px var(--gold)); }
-}
-@keyframes scoreCount {
-  from { opacity: 0; transform: scale(.8); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
 .review-card {
   background: var(--bg-card);
   border: 1px solid rgba(240,176,48,.12);
-  border-radius: 10px; padding: 1.6rem 1.75rem;
+  border-radius: 12px; padding: 1.6rem 1.75rem;
   display: flex; flex-direction: column; gap: .85rem;
   transition: border-color .3s, transform .3s, box-shadow .3s;
-  opacity: 0; /* hidden until IntersectionObserver triggers */
+  opacity: 0;
 }
 .review-card.card-visible {
   animation: cardReveal .65s cubic-bezier(.22,1,.36,1) forwards;
 }
-.reviews-grid .review-card:nth-child(1) { animation-delay: .0s; }
-.reviews-grid .review-card:nth-child(2) { animation-delay: .12s; }
-.reviews-grid .review-card:nth-child(3) { animation-delay: .24s; }
-.reviews-grid .review-card:nth-child(4) { animation-delay: .08s; }
-.reviews-grid .review-card:nth-child(5) { animation-delay: .20s; }
-.reviews-grid .review-card:nth-child(6) { animation-delay: .32s; }
+.reviews-grid .review-card:nth-child(1) { animation-delay: .05s; }
+.reviews-grid .review-card:nth-child(2) { animation-delay: .18s; }
+.reviews-grid .review-card:nth-child(3) { animation-delay: .31s; }
+.reviews-grid .review-card:nth-child(4) { animation-delay: .12s; }
+.reviews-grid .review-card:nth-child(5) { animation-delay: .25s; }
+.reviews-grid .review-card:nth-child(6) { animation-delay: .38s; }
 .review-card:hover {
-  border-color: rgba(240,176,48,.35);
+  border-color: rgba(240,176,48,.32);
   transform: translateY(-5px);
-  box-shadow: 0 12px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(240,176,48,.08);
+  box-shadow: 0 14px 44px rgba(0,0,0,.5), 0 0 0 1px rgba(240,176,48,.06);
+}
+
+/* Kleine Sterne in Karten */
+@keyframes starGlow {
+  0%,100% { filter: brightness(1); }
+  50%      { filter: brightness(1.6) drop-shadow(0 0 3px var(--gold)); }
 }
 .review-card-stars { display: flex; gap: 2px; }
 .review-card-stars svg {
-  color: var(--gold); width: 14px; height: 14px;
-  transition: filter .2s;
+  color: var(--gold); width: 14px; height: 14px; transition: filter .2s;
 }
-.review-card:hover .review-card-stars svg { animation: starShine 1.2s ease-in-out infinite; }
-.review-card:hover .review-card-stars svg:nth-child(2) { animation-delay: .08s; }
-.review-card:hover .review-card-stars svg:nth-child(3) { animation-delay: .16s; }
-.review-card:hover .review-card-stars svg:nth-child(4) { animation-delay: .24s; }
-.review-card:hover .review-card-stars svg:nth-child(5) { animation-delay: .32s; }
-
-/* Animate score when section enters view */
-.reviews-score { animation: scoreCount .8s cubic-bezier(.22,1,.36,1) both; animation-play-state: paused; }
-.reviews-sec.reviews-animated .reviews-score { animation-play-state: running; }
+.review-card:hover .review-card-stars svg { animation: starGlow 1.4s ease-in-out infinite; }
+.review-card:hover .review-card-stars svg:nth-child(2) { animation-delay: .1s; }
+.review-card:hover .review-card-stars svg:nth-child(3) { animation-delay: .2s; }
+.review-card:hover .review-card-stars svg:nth-child(4) { animation-delay: .3s; }
+.review-card:hover .review-card-stars svg:nth-child(5) { animation-delay: .4s; }
 .review-card-text {
   font-size: .92rem; font-weight: 300; line-height: 1.75;
   color: var(--text-muted); font-style: italic;
@@ -2620,29 +2643,48 @@ const revObs = new IntersectionObserver(function(entries) {
 }, { threshold: 0.08 });
 revealEls.forEach(function(el) { revObs.observe(el); });
 
-/* Reviews — staggered card reveal + section animation */
+/* Reviews — elegante Animations beim Einblenden */
 (function() {
   var cards = document.querySelectorAll('.review-card');
   var sec   = document.querySelector('.reviews-sec');
-  if (!cards.length || !sec) return;
-  var cardObs = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) {
-        e.target.classList.add('card-visible');
-        cardObs.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
-  cards.forEach(function(c) { cardObs.observe(c); });
+  if (!sec) return;
 
+  /* Karten gestaffelt einblenden */
+  if (cards.length) {
+    var cardObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('card-visible');
+          cardObs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+    cards.forEach(function(c) { cardObs.observe(c); });
+  }
+
+  /* Sektion sichtbar: Sterne, Score, Zitatzeichen */
   var secObs = new IntersectionObserver(function(entries) {
     entries.forEach(function(e) {
-      if (e.isIntersecting) {
-        sec.classList.add('reviews-animated');
-        secObs.unobserve(sec);
+      if (!e.isIntersecting) return;
+      sec.classList.add('reviews-animated');
+      secObs.unobserve(sec);
+
+      /* Score-Zähler: 0.0 → 4.7 */
+      var scoreEl = sec.querySelector('.reviews-score');
+      if (!scoreEl) return;
+      var target = parseFloat(scoreEl.textContent) || 4.7;
+      var start = 0, duration = 1200, startTime = null;
+      function countUp(ts) {
+        if (!startTime) startTime = ts;
+        var progress = Math.min((ts - startTime) / duration, 1);
+        var ease = 1 - Math.pow(1 - progress, 3);
+        scoreEl.textContent = (ease * target).toFixed(1);
+        if (progress < 1) requestAnimationFrame(countUp);
+        else scoreEl.textContent = target.toFixed(1);
       }
+      setTimeout(function() { requestAnimationFrame(countUp); }, 200);
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.2 });
   secObs.observe(sec);
 })();
 
