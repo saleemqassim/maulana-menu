@@ -52,6 +52,9 @@
   --terra-dark:     #b05830;
   --terra-soft:     rgba(216,112,64,.14);
   --warm-sand:      #fff8f0;
+  --bg-cream:       #f5eddf;
+  --bg-cream-card:  #fff9f1;
+  --text-on-cream:  #1a2e1a;
   --text:           #f4eacc;
   --text-mid:       #dfc07a;
   --text-muted:     rgba(244,234,204,.65);
@@ -143,6 +146,10 @@ button { cursor: pointer; }
   transition: border-color .25s, color .25s, transform .2s;
 }
 .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); transform: translateY(-1px); }
+.catering-sec .btn-outline {
+  color: #1a2e1a; border-color: rgba(26,46,26,.4);
+}
+.catering-sec .btn-outline:hover { border-color: #1a2e1a; color: #1a2e1a; }
 
 /* ══════════════════════════════════════════════════════
    NAVIGATION — 3-column, same as Injera
@@ -848,37 +855,42 @@ button { cursor: pointer; }
    CATERING SECTION
 ══════════════════════════════════════════════════════ */
 .catering-sec {
-  background: #0e1c0d;
-  background: linear-gradient(160deg, #0e1c0d 0%, #160e0a 100%);
+  background: var(--bg-cream);
   padding: 5rem 0;
-  border-top: 1px solid rgba(216,112,64,.22);
+  border-top: 3px solid var(--terra);
+  position: relative;
 }
 .catering-inner {
   max-width: 900px; margin: 0 auto; padding: 0 2rem; text-align: center;
 }
-.catering-inner .section-title { margin-bottom: 1.2rem; }
+.catering-inner .section-title { margin-bottom: 1.2rem; color: #1a2e1a; }
+.catering-inner .section-title em { color: var(--terra); font-style: italic; }
+.catering-inner .eyebrow { color: var(--terra); }
 .catering-body {
-  font-size: 1rem; font-weight: 300; line-height: 1.88;
-  color: rgba(244,234,204,.65); max-width: 640px; margin: 0 auto 2.5rem;
+  font-size: 1rem; font-weight: 400; line-height: 1.88;
+  color: #3a4a38; max-width: 640px; margin: 0 auto 2.5rem;
 }
 .catering-cards {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-bottom: 2.5rem;
 }
 .catering-card {
-  background: rgba(10,29,13,.8); border: 1px solid rgba(240,176,48,.15);
-  border-radius: 8px; padding: 1.6rem 1.2rem; text-align: left;
+  background: var(--bg-cream-card); border: 1px solid rgba(216,112,64,.2);
+  border-radius: 10px; padding: 1.6rem 1.2rem; text-align: left;
+  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  transition: transform .25s, box-shadow .25s;
 }
+.catering-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
 .catering-card-icon {
   width: 44px; height: 44px; border-radius: 8px; margin-bottom: 1rem;
-  background: var(--terra-soft); border: 1px solid rgba(216,112,64,.3);
+  background: rgba(216,112,64,.12); border: 1px solid rgba(216,112,64,.25);
   display: flex; align-items: center; justify-content: center;
-  color: var(--terra-light);
+  color: var(--terra);
 }
 .catering-card strong {
   font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600;
-  color: var(--terra-light); display: block; margin-bottom: .5rem;
+  color: #1a2e1a; display: block; margin-bottom: .5rem;
 }
-.catering-card p { font-size: .9rem; color: rgba(244,234,204,.55); line-height: 1.7; }
+.catering-card p { font-size: .9rem; color: #4a5a48; line-height: 1.7; }
 .catering-cta-row {
   display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: .5rem;
 }
@@ -914,11 +926,10 @@ button { cursor: pointer; }
    ABOUT SECTION — same structure as Injera
 ══════════════════════════════════════════════════════ */
 .about-sec {
-  background: #0d1a0a;
-  background: linear-gradient(180deg, #0d1a0a 0%, #140e08 100%);
+  background: #060f08;
   padding: 5rem 0;
   position: relative; overflow: hidden;
-  border-top: 1px solid rgba(216,112,64,.18);
+  border-top: 3px solid var(--gold);
 }
 .about-inner {
   max-width: 820px; margin: 0 auto;
@@ -927,21 +938,20 @@ button { cursor: pointer; }
 .about-eyebrow {
   font-family: 'Lato', sans-serif; font-size: .52rem; font-weight: 700;
   letter-spacing: .42em; text-transform: uppercase;
-  color: var(--gold); opacity: .8; display: block; margin-bottom: .9rem;
+  color: var(--gold); opacity: .9; display: block; margin-bottom: .9rem;
 }
 .about-title {
   font-family: 'Cormorant Garamond', serif;
   font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 300; font-style: italic;
-  color: var(--gold); line-height: 1.1; margin-bottom: 1.4rem;
-  text-shadow: 0 2px 16px rgba(240,176,48,.3);
+  color: var(--cream); line-height: 1.1; margin-bottom: 1.4rem;
 }
 .about-pull {
-  font-size: 1rem; font-weight: 400; color: #dfc07a;
+  font-size: 1rem; font-weight: 400; color: rgba(240,176,48,.9);
   line-height: 1.88; margin-bottom: 1.1rem;
   max-width: 640px; margin-left: auto; margin-right: auto;
 }
 .about-body {
-  font-size: 1rem; font-weight: 300; color: rgba(244,234,204,.65);
+  font-size: 1rem; font-weight: 300; color: rgba(244,234,204,.7);
   line-height: 1.88; margin-bottom: 2.8rem;
   max-width: 640px; margin-left: auto; margin-right: auto;
 }
@@ -949,23 +959,25 @@ button { cursor: pointer; }
   display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; max-width: 640px; margin: 0 auto;
 }
 .about-card {
-  background: rgba(10,29,13,.8); border: 1px solid rgba(240,176,48,.18); border-radius: 10px;
+  background: rgba(240,176,48,.06); border: 1px solid rgba(240,176,48,.2); border-radius: 10px;
   padding: 1.4rem 1.2rem; text-align: center;
+  transition: border-color .25s, background .25s;
 }
+.about-card:hover { background: rgba(240,176,48,.1); border-color: rgba(240,176,48,.35); }
 .about-card-icon {
   width: 40px; height: 40px; border-radius: 50%;
-  background: var(--terra-soft); display: flex; align-items: center; justify-content: center;
+  background: rgba(216,112,64,.15); display: flex; align-items: center; justify-content: center;
   margin: 0 auto .9rem; color: var(--terra-light); font-size: 1.1rem;
 }
 .about-card-label {
   font: 700 .58rem/1 'Lato', sans-serif; letter-spacing: .18em; text-transform: uppercase;
-  color: rgba(240,176,48,.5); margin-bottom: .5rem;
+  color: rgba(240,176,48,.55); margin-bottom: .5rem;
 }
 .about-card-value {
   font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; font-weight: 600;
   color: var(--gold); line-height: 1.4;
 }
-.about-card-sub { font: 400 .8rem/1.6 'Lato', sans-serif; color: rgba(244,234,204,.55); margin-top: .32rem; }
+.about-card-sub { font: 400 .8rem/1.6 'Lato', sans-serif; color: rgba(244,234,204,.5); margin-top: .32rem; }
 
 @media (max-width: 600px) {
   .about-inner { padding: 0 1.4rem; }
