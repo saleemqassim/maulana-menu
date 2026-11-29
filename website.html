@@ -390,15 +390,14 @@ button { cursor: pointer; }
   display: flex; flex-direction: column; align-items: center;
   text-align: center;
 }
-.hero-sup {
-  font-family: 'Lato', sans-serif;
-  font-size: clamp(.52rem, .9vw, .66rem); font-weight: 700;
-  letter-spacing: .38em; text-transform: uppercase;
-  color: rgba(220,168,32,.9); margin-top: 0; margin-bottom: 1.2rem;
-  background: rgba(220,168,32,.1); border: 1px solid rgba(220,168,32,.25);
-  border-radius: 999px; padding: .34rem 1.2rem;
-  backdrop-filter: blur(6px);
-  animation: heroFadeIn 1.8s .08s ease both;
+.hero-logo-img {
+  height: clamp(100px, 16vw, 160px);
+  width: auto; display: block; margin: 0 auto 1.4rem;
+  filter:
+    drop-shadow(0 0 32px rgba(220,168,32,.55))
+    drop-shadow(0 4px 20px rgba(0,0,0,.7))
+    brightness(1.08);
+  animation: heroFadeIn 1.8s .05s ease both;
 }
 .hero-name {
   font-family: 'Cormorant Garamond', serif;
@@ -798,48 +797,44 @@ button { cursor: pointer; }
 /* Category strip */
 .mcs-strip {
   position: sticky; top: var(--nav-h); z-index: 40;
-  background: rgba(247,240,224,.97);
-  border-top: 1px solid rgba(26,74,40,.06);
-  border-bottom: 1px solid rgba(26,74,40,.12);
+  background: #fff;
+  border-top: 2px solid rgba(196,144,10,.24);
+  border-bottom: 1px solid rgba(26,74,40,.1);
   overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
-  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 2px 14px rgba(26,74,40,.08);
+  box-shadow: 0 4px 18px rgba(26,74,40,.1);
 }
 .mcs-strip::-webkit-scrollbar { display: none; }
 .mcs-inner {
-  display: flex; padding: 0 1rem; justify-content: center;
+  display: flex; padding: 0 1.5rem; justify-content: center;
   max-width: 1100px; margin: 0 auto;
-  align-items: stretch; height: 58px;
+  align-items: stretch; height: 56px;
   gap: 0;
 }
 .mcs-tab {
   flex-shrink: 0;
   background: none; border: none;
   font-family: 'Lato', sans-serif;
-  font-size: .68rem; font-weight: 600; letter-spacing: .14em;
+  font-size: .68rem; font-weight: 700; letter-spacing: .16em;
   text-transform: uppercase;
-  color: rgba(26,74,40,.45);
-  padding: 0 1.1rem;
-  display: flex; align-items: center; gap: .45rem;
+  color: rgba(26,74,40,.38);
+  padding: 0 1.2rem;
+  display: flex; align-items: center; gap: .4rem;
   white-space: nowrap; cursor: pointer;
   position: relative;
-  transition: color .22s;
+  transition: color .2s, background .2s;
   -webkit-tap-highlight-color: transparent;
 }
 .mcs-tab::after {
-  content: ''; position: absolute; bottom: 0; left: .6rem; right: .6rem;
-  height: 2px; background: var(--gold); border-radius: 2px 2px 0 0;
-  transform: scaleX(0); transition: transform .25s cubic-bezier(.4,0,.2,1);
+  content: ''; position: absolute; bottom: 0; left: .4rem; right: .4rem;
+  height: 2.5px; background: var(--gold); border-radius: 2px 2px 0 0;
+  transform: scaleX(0); transition: transform .22s cubic-bezier(.4,0,.2,1);
 }
-.mcs-tab-icon { font-size: .8rem; line-height: 1; opacity: .55; transition: opacity .22s; }
-.mcs-tab:hover { color: rgba(26,74,40,.85); }
-.mcs-tab:hover .mcs-tab-icon { opacity: .75; }
+.mcs-tab-icon { font-size: .85rem; line-height: 1; }
+.mcs-tab:hover { color: rgba(26,74,40,.75); background: rgba(26,74,40,.025); }
 .mcs-tab.active {
   color: var(--bg-dark); font-weight: 700;
 }
-.mcs-tab.active .mcs-tab-icon { opacity: 1; }
 .mcs-tab.active::after { transform: scaleX(1); }
-/* gold indicator line on active tab */
 
 /* Card grid container */
 .menu-cat {
@@ -941,16 +936,21 @@ button { cursor: pointer; }
 .badge-vegan   { background: rgba(42,120,64,.08); color: var(--emerald); border: 1px solid rgba(42,120,64,.18); }
 
 .menu-item-img {
-  width: 100%; height: 185px;
+  width: 100%; height: 200px;
   object-fit: contain; order: -1; flex-shrink: 0;
-  background: rgba(248,243,232,.92);
-  padding: 1.4rem 1.6rem;
-  filter: drop-shadow(0 4px 20px rgba(0,0,0,.55));
+  background: linear-gradient(180deg, #f8f3e8 0%, #f0e8d5 100%);
+  padding: 1.2rem 1.4rem;
+  filter: drop-shadow(0 6px 24px rgba(0,0,0,.5)) drop-shadow(0 2px 8px rgba(0,0,0,.28));
+  transition: transform .4s cubic-bezier(.4,0,.2,1), filter .4s;
+}
+.menu-item:hover .menu-item-img {
+  transform: scale(1.06) translateY(-3px);
+  filter: drop-shadow(0 10px 32px rgba(0,0,0,.55)) drop-shadow(0 2px 10px rgba(0,0,0,.35));
 }
 
 @media (max-width: 700px) {
   .menu-cat { padding: 0 1rem 2rem; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 1rem; }
-  .menu-item-img { height: 145px; padding: 1rem 1.2rem; }
+  .menu-item-img { height: 165px; padding: 1rem 1.2rem; }
   .menu-item-info { padding: .85rem 1rem 1rem; }
   .menu-item-name { font-size: clamp(1.05rem, 3.5vw, 1.25rem); }
   .menu-item-desc { font-size: .88rem; }
@@ -1010,6 +1010,34 @@ button { cursor: pointer; }
   background: rgba(220,168,32,.07); border: 1px solid rgba(220,168,32,.2);
   border-radius: 999px; padding: .22rem .85rem; letter-spacing: .04em;
 }
+
+/* Allergenkennzeichnung */
+.allergen-notice {
+  grid-column: 1 / -1; margin-top: 2.5rem;
+  border-top: 1px solid rgba(196,144,10,.18);
+  padding-top: 2rem;
+}
+.allergen-inner { max-width: 820px; margin: 0 auto; }
+.allergen-hint {
+  background: rgba(196,144,10,.06); border: 1px solid rgba(196,144,10,.2);
+  border-radius: 10px; padding: 1rem 1.4rem; margin-bottom: 1.6rem;
+  color: var(--text-muted);
+}
+.allergen-hint strong { display: block; font-family: 'Lato', sans-serif; font-size: .82rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text); margin-bottom: .4rem; }
+.allergen-hint p { font-size: .88rem; line-height: 1.6; margin: 0; }
+.allergen-title { font-family: 'Lato', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--text-light); margin-bottom: 1rem; }
+.allergen-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem .8rem;
+}
+.allergen-item { font-size: .84rem; color: var(--text-muted); display: flex; align-items: center; gap: .5rem; }
+.allergen-key {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 4px;
+  background: rgba(196,144,10,.1); border: 1px solid rgba(196,144,10,.3);
+  font-family: 'Lato', sans-serif; font-size: .72rem; font-weight: 700;
+  color: var(--gold); flex-shrink: 0;
+}
+@media (max-width: 600px) { .allergen-grid { grid-template-columns: 1fr 1fr; } }
 
 /* PDF + QR band */
 .pdf-band {
@@ -1894,7 +1922,7 @@ footer {
   <div class="hero-content">
     <!-- Links: Markentext -->
     <div class="hero-inner">
-      <span class="hero-sup" data-i18n="hero_sup">Frankfurt am Main &nbsp;·&nbsp; 100 % Halal</span>
+      <img src="images/logo.png" alt="Maulana" class="hero-logo-img" aria-hidden="true">
       <h1 class="hero-name">Maulana</h1>
       <p class="hero-sub">Restaurant</p>
       <div class="hero-orn">—————&nbsp;&nbsp;✦&nbsp;&nbsp;—————</div>
@@ -2152,7 +2180,7 @@ footer {
         <div class="menu-item-name" data-i18n="m_mixgrill2_n">Mix Grill (2 Pers.)</div>
         <div class="menu-item-desc" data-i18n="m_mixgrill2_d">4 Lamm-Kebab, 4 Hähnchenbrust, 4 Hähnchenflügel, 2 Lammkoteletts, 1 Kabab Koobideh · Mit Reis oder Pommes</div>
         <div class="menu-item-footer">
-          <span class="menu-item-price">34,99 €</span>
+          <span class="menu-item-price">Auf Anfrage</span>
           <span class="menu-item-badge badge-pop" data-i18n="badge_pop">Beliebt</span>
         </div>
       </div>
@@ -2163,7 +2191,7 @@ footer {
         <div class="menu-item-name" data-i18n="m_mixgrill4_n">Mix Grill (4 Pers.)</div>
         <div class="menu-item-desc" data-i18n="m_mixgrill4_d">Großer Grillteller für 4 Personen mit Lamm, Hühnchen, Koteletts und Kebabs · Mit Reis oder Pommes</div>
         <div class="menu-item-footer">
-          <span class="menu-item-price">66,99 €</span>
+          <span class="menu-item-price">Auf Anfrage</span>
           <span class="menu-item-badge badge-pop" data-i18n="badge_pop">Beliebt</span>
         </div>
       </div>
@@ -2235,7 +2263,7 @@ footer {
   <div class="menu-cat" id="cat-hauptgerichte">
     <div class="menu-sec-head">
       <span class="menu-sec-title" data-i18n="cat_haupt">Afghanische Hauptgerichte</span>
-      <span class="menu-sec-count">14 Gerichte</span>
+      <span class="menu-sec-count">16 Gerichte</span>
     </div>
     <div class="menu-item">
       <div class="menu-item-info">
@@ -2252,7 +2280,7 @@ footer {
         <div class="menu-item-name" data-i18n="m_kabuli_n">Kabuli Palau</div>
         <div class="menu-item-desc" data-i18n="m_kabuli_d">Duftender Basmati-Reis mit zartem Kalbfleisch, karamellisierten Karotten &amp; Rosinen</div>
         <div class="menu-item-footer">
-          <span class="menu-item-price">12,99 €</span>
+          <span class="menu-item-price">Auf Anfrage</span>
         </div>
       </div>
       <img class="menu-item-img" src="images/objekt_20.png" alt="Kabuli Palau" loading="lazy" onerror="this.style.display='none'">
@@ -2266,6 +2294,16 @@ footer {
         </div>
       </div>
       <img class="menu-item-img" src="images/objekt_5.png" alt="Mahicha-Palau" loading="lazy" onerror="this.style.display='none'" style="transform:rotate(-8deg) scale(1.08)">
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Molong Palau</div>
+        <div class="menu-item-desc">Festlicher Reis mit zartem Kalbfleisch, Karotten und Gewürzen</div>
+        <div class="menu-item-footer">
+          <span class="menu-item-price">2 Pers. 28,50 € &nbsp;·&nbsp; 3 Pers. 35,00 €</span>
+        </div>
+      </div>
+      <img class="menu-item-img" src="images/objekt_20.png" alt="Molong Palau" loading="lazy" onerror="this.style.display='none'">
     </div>
     <div class="menu-item">
       <div class="menu-item-info">
@@ -2296,6 +2334,16 @@ footer {
         </div>
       </div>
       <img class="menu-item-img" src="images/objekt_16.png" alt="Ashak" loading="lazy" onerror="this.style.display='none'">
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Dopiaza</div>
+        <div class="menu-item-desc">Fleischgericht mit Zwiebeln und Gewürzen</div>
+        <div class="menu-item-footer">
+          <span class="menu-item-price">9,99 €</span>
+        </div>
+      </div>
+      <img class="menu-item-img" src="images/qorma.png" alt="Dopiaza" loading="lazy" onerror="this.style.display='none'">
     </div>
     <div class="menu-item">
       <div class="menu-item-info">
@@ -2384,7 +2432,7 @@ footer {
   <div class="menu-cat" id="cat-extra">
     <div class="menu-sec-head">
       <span class="menu-sec-title" data-i18n="cat_extra">Extra</span>
-      <span class="menu-sec-count">5 Artikel</span>
+      <span class="menu-sec-count">6 Artikel</span>
     </div>
     <div class="menu-item">
       <div class="menu-item-info">
@@ -2415,6 +2463,16 @@ footer {
         </div>
       </div>
       <img class="menu-item-img" src="images/pommes_klein.png" alt="Pommes Klein" loading="lazy" onerror="this.style.display='none'">
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-info">
+        <div class="menu-item-name">Pommes Frites Groß</div>
+        <div class="menu-item-desc">Knusprige goldene Pommes Frites</div>
+        <div class="menu-item-footer">
+          <span class="menu-item-price">5,99 €</span>
+        </div>
+      </div>
+      <img class="menu-item-img" src="images/pommes_klein.png" alt="Pommes Groß" loading="lazy" onerror="this.style.display='none'">
     </div>
     <div class="menu-item">
       <div class="menu-item-info">
@@ -2472,13 +2530,26 @@ footer {
       <span class="menu-sec-title" data-i18n="cat_getraenke">Getränke</span>
       <span class="menu-sec-count">Säfte · Softdrinks · Tee · Wasser</span>
     </div>
-    <!-- Lassi & Shakes -->
-    <!-- Lassi & Shakes -->
+
+    <!-- Säfte & Lassi -->
     <div class="drink-section">
       <div class="drink-section-head">
-        <img class="drink-section-img" src="images/lassi_smoothie.png" alt="Lassi" loading="lazy" onerror="this.style.display='none'">
-        <div class="drink-section-title">Lassi &amp; Shakes</div>
+        <img class="drink-section-img" src="images/saft_limo_mango_nobg.png" alt="Säfte & Lassi" loading="lazy" onerror="this.style.display='none'">
+        <div class="drink-section-title">Säfte &amp; Lassi</div>
       </div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Ananassaft</div></div><div class="drink-row-dots"></div><div class="drink-row-price">6,00 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Mangosaft</div></div><div class="drink-row-dots"></div><div class="drink-row-price">6,00 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Bananensaft</div></div><div class="drink-row-dots"></div><div class="drink-row-price">6,00 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Mix Saft</div></div><div class="drink-row-dots"></div><div class="drink-row-price">6,00 €</div></div>
+      <div class="drink-row">
+        <div class="drink-row-left">
+          <div class="drink-row-name">Frisch gepresster Orangensaft</div>
+        </div>
+        <div class="drink-row-dots"></div>
+        <div class="drink-row-price">6,00 €</div>
+      </div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Apfelsaft</div></div><div class="drink-row-dots"></div><div class="drink-row-price">4,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Frische Minze</div></div><div class="drink-row-dots"></div><div class="drink-row-price">4,00 €</div></div>
       <div class="drink-row">
         <div class="drink-row-left">
           <div class="drink-row-name">Mango Lassi</div>
@@ -2497,56 +2568,35 @@ footer {
       </div>
     </div>
 
-    <!-- Säfte -->
-    <div class="drink-section">
-      <div class="drink-section-head">
-        <img class="drink-section-img" src="images/saft_limo_mango_nobg.png" alt="Säfte" loading="lazy" onerror="this.style.display='none'">
-        <div class="drink-section-title">Säfte</div>
-      </div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Mango</div></div><div class="drink-row-dots"></div><div class="drink-row-price">4,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Ananas</div></div><div class="drink-row-dots"></div><div class="drink-row-price">4,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Banane</div></div><div class="drink-row-dots"></div><div class="drink-row-price">4,50 €</div></div>
-      <div class="drink-row">
-        <div class="drink-row-left">
-          <div class="drink-row-name">Mix-Saft</div>
-          <span class="drink-row-desc">Mango, Ananas &amp; Banane</span>
-        </div>
-        <div class="drink-row-dots"></div>
-        <div class="drink-row-price">4,50 €</div>
-      </div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Orangensaft</div></div><div class="drink-row-dots"></div><div class="drink-row-price">4,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Apfelsaft</div></div><div class="drink-row-dots"></div><div class="drink-row-price">4,50 €</div></div>
-    </div>
-
     <!-- Softdrinks -->
     <div class="drink-section">
       <div class="drink-section-head">
         <img class="drink-section-img" src="images/softdrinks_cola_mezzo_nobg.png" alt="Softdrinks" loading="lazy" onerror="this.style.display='none'">
         <div class="drink-section-title">Softdrinks</div>
       </div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Cola</div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Cola Zero</div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Fanta</div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Sprite</div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Mezzo Mix</div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Red Bull</div></div><div class="drink-row-dots"></div><div class="drink-row-price">3,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Coca-Cola <span class="drink-row-desc">(0,33 l)</span></div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Coca-Cola Zero <span class="drink-row-desc">(0,33 l)</span></div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Fanta <span class="drink-row-desc">(0,33 l)</span></div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Sprite <span class="drink-row-desc">(0,33 l)</span></div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Mezzo Mix <span class="drink-row-desc">(0,33 l)</span></div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Red Bull <span class="drink-row-desc">(0,25 l)</span></div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,50 €</div></div>
     </div>
 
-    <!-- Tee & Kaffee -->
+    <!-- Tee -->
     <div class="drink-section">
       <div class="drink-section-head">
         <img class="drink-section-img" src="images/tee_cups.png" alt="Tee" loading="lazy" onerror="this.style.display='none'">
-        <div class="drink-section-title">Tee &amp; Kaffee</div>
+        <div class="drink-section-title">Tee</div>
       </div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Grüner Tee</div></div><div class="drink-row-dots"></div><div class="drink-row-price">1,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Afghan Grüner Tee</div></div><div class="drink-row-dots"></div><div class="drink-row-price">1,50 €</div></div>
       <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Schwarzer Tee</div></div><div class="drink-row-dots"></div><div class="drink-row-price">1,50 €</div></div>
       <div class="drink-row">
         <div class="drink-row-left">
-          <div class="drink-row-name">Sheer Chai</div>
-          <span class="drink-row-desc">Traditioneller afghanischer Milchtee mit Kardamom</span>
+          <div class="drink-row-name">Afghaner Milchtee (Sheer Chai)</div>
+          <span class="drink-row-desc">Traditioneller Milchtee mit Kardamom</span>
         </div>
         <div class="drink-row-dots"></div>
-        <div class="drink-row-price">2,50 €</div>
+        <div class="drink-row-price">2,00 €</div>
       </div>
     </div>
 
@@ -2556,11 +2606,32 @@ footer {
         <img class="drink-section-img" src="images/wasser_hassia.png" alt="Wasser" loading="lazy" onerror="this.style.display='none'">
         <div class="drink-section-title">Wasser</div>
       </div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Mineralwasser Still</div></div><div class="drink-row-dots"></div><div class="drink-row-price">1,50 €</div></div>
-      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Mineralwasser Sprudel</div></div><div class="drink-row-dots"></div><div class="drink-row-price">1,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Stilles Wasser klein</div></div><div class="drink-row-dots"></div><div class="drink-row-price">1,50 €</div></div>
+      <div class="drink-row"><div class="drink-row-left"><div class="drink-row-name">Sprudelwasser</div></div><div class="drink-row-dots"></div><div class="drink-row-price">2,00 €</div></div>
     </div>
   </div>
 
+  <!-- ── Allergenkennzeichnung ── -->
+  <div class="allergen-notice">
+    <div class="allergen-inner">
+      <div class="allergen-hint">
+        <strong>Hinweis zu Allergien &amp; Unverträglichkeiten</strong>
+        <p>Leiden Sie an Allergien oder Lebensmittelunverträglichkeiten? Bitte informieren Sie unser Servicepersonal vor Ihrer Bestellung — wir beraten Sie gerne.</p>
+      </div>
+      <div class="allergen-title">Allergenkennzeichnung</div>
+      <div class="allergen-grid">
+        <div class="allergen-item"><span class="allergen-key">a</span> Gluten (Weizen)</div>
+        <div class="allergen-item"><span class="allergen-key">d</span> Fisch</div>
+        <div class="allergen-item"><span class="allergen-key">e</span> Eier</div>
+        <div class="allergen-item"><span class="allergen-key">f</span> Sojabohnen</div>
+        <div class="allergen-item"><span class="allergen-key">g</span> Milch / Laktose</div>
+        <div class="allergen-item"><span class="allergen-key">h</span> Schalenfrüchte</div>
+        <div class="allergen-item"><span class="allergen-key">i</span> Sellerie</div>
+        <div class="allergen-item"><span class="allergen-key">j</span> Senf</div>
+        <div class="allergen-item"><span class="allergen-key">k</span> Sesam</div>
+      </div>
+    </div>
+  </div>
 
 </section>
 
@@ -2655,24 +2726,6 @@ footer {
         <div class="about-card-value" data-i18n="about_c4_val">Familiengeführt</div>
         <div class="about-card-sub" data-i18n="about_c4_sub">persönliche Betreuung</div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════ INTERIOR GALERIE ════════════ -->
-<section class="interior-sec" aria-label="Restaurant Einblicke">
-  <div class="interior-grid">
-    <div class="interior-item">
-      <img src="images/interior_hero.jpg" alt="Maulana Restaurant — Dining Area mit islamischen Paneelen" loading="lazy">
-    </div>
-    <div class="interior-item">
-      <img src="images/interior_dining.jpg" alt="Maulana Restaurant — Elegante Einrichtung" loading="lazy">
-    </div>
-    <div class="interior-item">
-      <img src="images/interior_kitchen.jpg" alt="Maulana Restaurant — Frische Zubereitung" loading="lazy">
-    </div>
-    <div class="interior-item">
-      <img src="images/interior_full.jpg" alt="Maulana Restaurant — Gesamtansicht" loading="lazy">
     </div>
   </div>
 </section>
