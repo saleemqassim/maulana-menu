@@ -797,44 +797,50 @@ button { cursor: pointer; }
 /* Category strip */
 .mcs-strip {
   position: sticky; top: var(--nav-h); z-index: 40;
-  background: #fff;
-  border-top: 2px solid rgba(196,144,10,.24);
-  border-bottom: 1px solid rgba(26,74,40,.1);
+  background: #fffdf8;
+  border-top: 2px solid rgba(196,144,10,.3);
+  border-bottom: 1px solid rgba(26,74,40,.08);
   overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
-  box-shadow: 0 4px 18px rgba(26,74,40,.1);
+  box-shadow: 0 4px 20px rgba(26,74,40,.1);
 }
 .mcs-strip::-webkit-scrollbar { display: none; }
 .mcs-inner {
-  display: flex; padding: 0 1.5rem; justify-content: center;
+  display: flex; padding: 0 1.6rem; justify-content: center;
   max-width: 1100px; margin: 0 auto;
-  align-items: stretch; height: 56px;
-  gap: 0;
+  align-items: center; height: 72px;
+  gap: .3rem;
 }
 .mcs-tab {
   flex-shrink: 0;
   background: none; border: none;
   font-family: 'Lato', sans-serif;
-  font-size: .68rem; font-weight: 700; letter-spacing: .16em;
+  font-size: .72rem; font-weight: 700; letter-spacing: .1em;
   text-transform: uppercase;
-  color: rgba(26,74,40,.38);
-  padding: 0 1.2rem;
-  display: flex; align-items: center; gap: .4rem;
+  color: rgba(26,74,40,.45);
+  padding: .55rem 1.1rem;
+  display: flex; flex-direction: column; align-items: center; gap: .28rem;
   white-space: nowrap; cursor: pointer;
-  position: relative;
+  position: relative; border-radius: 10px;
   transition: color .2s, background .2s;
   -webkit-tap-highlight-color: transparent;
+  min-width: 72px;
 }
-.mcs-tab::after {
-  content: ''; position: absolute; bottom: 0; left: .4rem; right: .4rem;
-  height: 2.5px; background: var(--gold); border-radius: 2px 2px 0 0;
-  transform: scaleX(0); transition: transform .22s cubic-bezier(.4,0,.2,1);
+.mcs-tab::after { display: none; }
+.mcs-tab-icon {
+  font-size: 1.25rem; line-height: 1;
+  transition: transform .2s cubic-bezier(.34,1.1,.64,1);
 }
-.mcs-tab-icon { font-size: .85rem; line-height: 1; }
-.mcs-tab:hover { color: rgba(26,74,40,.75); background: rgba(26,74,40,.025); }
+.mcs-tab:hover {
+  color: var(--bg-dark);
+  background: rgba(26,74,40,.06);
+}
+.mcs-tab:hover .mcs-tab-icon { transform: scale(1.15); }
 .mcs-tab.active {
-  color: var(--bg-dark); font-weight: 700;
+  color: #fff;
+  background: var(--bg-dark);
+  box-shadow: 0 2px 10px rgba(26,74,40,.28);
 }
-.mcs-tab.active::after { transform: scaleX(1); }
+.mcs-tab.active .mcs-tab-icon { transform: scale(1.1); }
 
 /* Card grid container */
 .menu-cat {
@@ -981,8 +987,9 @@ button { cursor: pointer; }
   .menu-item-name { font-size: clamp(1rem, 3.5vw, 1.2rem); margin-bottom: .4rem; }
   .menu-item-desc { font-size: .84rem; }
   .menu-item-price { font-size: .76rem; padding: .22rem .8rem; }
-  .mcs-inner { padding: 0 .8rem; height: 50px; }
-  .mcs-tab { padding: 0 .7rem; font-size: .6rem; letter-spacing: .08em; }
+  .mcs-inner { padding: 0 .6rem; height: 76px; gap: .2rem; }
+  .mcs-tab { padding: .45rem .65rem; font-size: .62rem; letter-spacing: .06em; min-width: 58px; }
+  .mcs-tab-icon { font-size: 1.1rem; }
   .menu-sec-head { padding: 1.8rem 1rem 1.5rem; border-radius: 8px; }
 }
 @media (max-width: 420px) {
@@ -2058,13 +2065,27 @@ footer {
   <!-- Category tabs -->
   <nav class="mcs-strip" id="menuCatStrip" aria-label="Speisekarten-Kategorien">
     <div class="mcs-inner">
-      <button class="mcs-tab active" data-cat="vorspeisen" data-i18n="cat_vorspeisen">Vorspeisen</button>
-      <button class="mcs-tab" data-cat="doener" data-i18n="cat_doener">Döner</button>
-      <button class="mcs-tab" data-cat="grill" data-i18n="cat_grill">Grill</button>
-      <button class="mcs-tab" data-cat="hauptgerichte" data-i18n="cat_haupt">Hauptgerichte</button>
-      <button class="mcs-tab" data-cat="extra" data-i18n="cat_extra">Extra</button>
-      <button class="mcs-tab" data-cat="desserts" data-i18n="cat_desserts">Desserts</button>
-      <button class="mcs-tab" data-cat="getraenke" data-i18n="cat_getraenke">Getränke</button>
+      <button class="mcs-tab active" data-cat="vorspeisen" data-i18n="cat_vorspeisen">
+        <span class="mcs-tab-icon">🥗</span>Vorspeisen
+      </button>
+      <button class="mcs-tab" data-cat="doener" data-i18n="cat_doener">
+        <span class="mcs-tab-icon">🌯</span>Döner
+      </button>
+      <button class="mcs-tab" data-cat="grill" data-i18n="cat_grill">
+        <span class="mcs-tab-icon">🔥</span>Grill
+      </button>
+      <button class="mcs-tab" data-cat="hauptgerichte" data-i18n="cat_haupt">
+        <span class="mcs-tab-icon">🍲</span>Hauptgerichte
+      </button>
+      <button class="mcs-tab" data-cat="extra" data-i18n="cat_extra">
+        <span class="mcs-tab-icon">🫓</span>Extra
+      </button>
+      <button class="mcs-tab" data-cat="desserts" data-i18n="cat_desserts">
+        <span class="mcs-tab-icon">🍨</span>Desserts
+      </button>
+      <button class="mcs-tab" data-cat="getraenke" data-i18n="cat_getraenke">
+        <span class="mcs-tab-icon">🥤</span>Getränke
+      </button>
     </div>
   </nav>
 
