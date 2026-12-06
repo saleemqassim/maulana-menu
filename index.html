@@ -484,12 +484,18 @@ button { cursor: pointer; }
 .hero-slide {
   position: absolute; inset: 0;
   background-size: cover; background-repeat: no-repeat;
-  opacity: 0; transition: opacity 1.4s ease-in-out; will-change: opacity;
+  opacity: 0; transition: opacity 1.4s ease-in-out;
   filter: saturate(1.4) brightness(1.08);
 }
-.hero-slide.active { opacity: 1; }
+.hero-slide.active { opacity: 1; will-change: opacity; }
 .hero-slide:nth-child(1) { background-image: url('images/interior_2.jpg'); background-position: center center; }
-@media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+  .dish-ticker-track { animation: none; }
+  .reviews-marquee-track { animation: none; }
+  .orbit-arm img { animation: none !important; }
+  [class*="Pulse"], [class*="pulse"] { animation: none !important; }
+}
 
 .hero-overlay {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
