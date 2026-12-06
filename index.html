@@ -3582,7 +3582,7 @@ footer {
   }
 
   showInfo(DISHES[0]);
-  startAuto();
+  if (window.innerWidth > 860) startAuto();
 })();
 
 /* ── E-Mail Links ── */
@@ -4547,6 +4547,7 @@ const ML = {
 
 /* ── Hero Bildwechsel ── */
 (function() {
+  if (window.innerWidth <= 860) return;
   var slides = document.querySelectorAll('.hero-slide');
   var cur = 0;
   if (slides.length < 2) return;
