@@ -487,7 +487,7 @@ button { cursor: pointer; }
   opacity: 0; transition: opacity 1.4s ease-in-out;
   filter: saturate(1.4) brightness(1.08);
 }
-.hero-slide.active { opacity: 1; will-change: opacity; }
+.hero-slide.active { opacity: 1; }
 .hero-slide:nth-child(1) { background-image: url('images/interior_2.jpg'); background-position: center center; }
 .hero-slide:nth-child(2) { background-image: url('images/interior_1.jpg'); background-position: center 40%; }
 .hero-slide:nth-child(3) { background-image: url('images/interior_3.jpg'); background-position: center 60%; }
@@ -501,6 +501,14 @@ button { cursor: pointer; }
   [class*="Pulse"], [class*="pulse"] { animation: none !important; }
 }
 @media (max-width: 860px) {
+  /* Hero: nur Slide 1 laden — Slides 2-5 werden ausgeblendet und Bilder nicht heruntergeladen */
+  .hero-slide { transition: none; }
+  .hero-slide:nth-child(1) { background-image: url('images/interior_2_mobile.jpg'); }
+  .hero-slide:nth-child(2),
+  .hero-slide:nth-child(3),
+  .hero-slide:nth-child(4),
+  .hero-slide:nth-child(5) { display: none; background-image: none; }
+  /* Animationen stoppen */
   .dish-ticker-track { animation: none; will-change: auto; }
   .reviews-marquee-track { animation: none; will-change: auto; }
   .orbit-arm { transition: none; }
@@ -3438,8 +3446,9 @@ footer {
   if (!pivotEl) return;
 
   var cur = 0, busy = false;
+  var isMobile = window.innerWidth <= 860;
 
-  /* Build dish arms */
+  /* Build dish arms — auf Mobile alle Bilder lazy laden */
   var arms = DISHES.map(function(d, i) {
     var arm = document.createElement('div');
     arm.className = 'orbit-arm';
@@ -3447,7 +3456,7 @@ footer {
     var img = document.createElement('img');
     img.src = d.img;
     img.alt = d.nameThin + (d.nameBold ? ' ' + d.nameBold : '');
-    img.loading = i === 0 ? 'eager' : 'lazy';
+    img.loading = (i === 0 && !isMobile) ? 'eager' : 'lazy';
     arm.appendChild(img);
     pivotEl.appendChild(arm);
     return arm;
