@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maulana-restaurant.de/sitemap.xml
