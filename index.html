@@ -501,11 +501,13 @@ button { cursor: pointer; }
   [class*="Pulse"], [class*="pulse"] { animation: none !important; }
 }
 @media (max-width: 860px) {
-  .dish-ticker-track { animation-play-state: paused; }
-  .reviews-marquee-track { animation-play-state: paused; }
+  .dish-ticker-track { animation: none; will-change: auto; }
+  .reviews-marquee-track { animation: none; will-change: auto; }
+  .orbit-arm { transition: none; }
   .orbit-arm img { animation: none !important; }
   .hero-scroll-hint { animation: none; }
   [class*="Pulse"], [class*="pulse"] { animation: none !important; }
+  .dish-ticker-track span { margin-right: 2rem; }
 }
 
 .hero-overlay {
@@ -758,7 +760,6 @@ button { cursor: pointer; }
   display: flex; align-items: center; justify-content: center;
   transform-origin: 50% calc(-100% - 50%);
   transition: transform .88s cubic-bezier(.22,1,.36,1), opacity .55s ease;
-  will-change: transform, opacity;
 }
 .orbit-arm img {
   width: 90%; height: 90%; object-fit: contain;
@@ -1944,6 +1945,7 @@ footer {
   width: max-content;
   animation: marqueeScroll 38s linear infinite;
   will-change: transform;
+  contain: layout style;
 }
 .reviews-marquee.paused .reviews-marquee-track { animation-play-state: paused; }
 
