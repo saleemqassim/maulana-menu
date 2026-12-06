@@ -500,6 +500,13 @@ button { cursor: pointer; }
   .orbit-arm img { animation: none !important; }
   [class*="Pulse"], [class*="pulse"] { animation: none !important; }
 }
+@media (max-width: 860px) {
+  .dish-ticker-track { animation-play-state: paused; }
+  .reviews-marquee-track { animation-play-state: paused; }
+  .orbit-arm img { animation: none !important; }
+  .hero-scroll-hint { animation: none; }
+  [class*="Pulse"], [class*="pulse"] { animation: none !important; }
+}
 
 .hero-overlay {
   position: absolute; inset: 0; z-index: 2; pointer-events: none;
