@@ -489,6 +489,10 @@ button { cursor: pointer; }
 }
 .hero-slide.active { opacity: 1; will-change: opacity; }
 .hero-slide:nth-child(1) { background-image: url('images/interior_2.jpg'); background-position: center center; }
+.hero-slide:nth-child(2) { background-image: url('images/interior_1.jpg'); background-position: center 40%; }
+.hero-slide:nth-child(3) { background-image: url('images/interior_3.jpg'); background-position: center 60%; }
+.hero-slide:nth-child(4) { background-image: url('images/interior_4.jpg'); background-position: center center; }
+.hero-slide:nth-child(5) { background-image: url('images/interior_5.jpg'); background-position: center 55%; }
 @media (prefers-reduced-motion: reduce) {
   .hero-slide { transition: none; }
   .dish-ticker-track { animation: none; }
@@ -2125,10 +2129,10 @@ footer {
 <section class="hero" id="home">
   <div class="hero-slides" aria-hidden="true">
     <div class="hero-slide active"></div>
-    <div class="hero-slide" data-bg="images/interior_1.jpg" data-pos="center 40%"></div>
-    <div class="hero-slide" data-bg="images/interior_3.jpg" data-pos="center 60%"></div>
-    <div class="hero-slide" data-bg="images/interior_4.jpg" data-pos="center center"></div>
-    <div class="hero-slide" data-bg="images/interior_5.jpg" data-pos="center 55%"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
+    <div class="hero-slide"></div>
   </div>
   <div class="hero-overlay"></div>
 
@@ -4537,20 +4541,10 @@ const ML = {
   var slides = document.querySelectorAll('.hero-slide');
   var cur = 0;
   if (slides.length < 2) return;
-  function loadSlide(idx) {
-    var s = slides[idx];
-    if (s.dataset.bg && !s.dataset.loaded) {
-      s.style.backgroundImage = "url('" + s.dataset.bg + "')";
-      s.style.backgroundPosition = s.dataset.pos || 'center center';
-      s.dataset.loaded = '1';
-    }
-  }
-  loadSlide(1);
   setInterval(function() {
     slides[cur].classList.remove('active');
     cur = (cur + 1) % slides.length;
     slides[cur].classList.add('active');
-    loadSlide((cur + 1) % slides.length);
   }, 5000);
 })();
 </script>
